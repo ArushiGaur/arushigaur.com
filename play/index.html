@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohar · a concept study · Arushi Gaur</title>
+<meta name="description" content="A concept study in exam-paper security: read the evidence, design the defense under constraint, then read the incident report.">
+<meta property="og:title" content="Mohar · a concept study · Arushi Gaur">
+<meta property="og:description" content="A concept study in exam-paper security: read the evidence, design the defense under constraint, then read the incident report.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arushigaur.com/play/">
+<meta property="og:image" content="https://arushigaur.com/assets/og/play.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Somebody is selling the paper. Mohar, a concept study in exam-paper security.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arushigaur.com/play/">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='14' fill='%232438e8'/%3E%3Ctext x='32' y='42' font-family='monospace' font-weight='700' font-size='24' fill='white' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/bricolage-normal-200_800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/instrument-normal-400_700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css?v=20261130d">
+<link rel="stylesheet" href="../css/style.css?v=20261130d">
+<link rel="stylesheet" href="../css/dossier.css?v=20261130d">
+</head>
+<body class="dossier">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav id="nav" aria-label="Site">
+  <div id="progress" aria-hidden="true"></div>
+  <div class="bar">
+    <a class="who" href="../">Arushi Gaur</a>
+    <div class="links">
+      <a href="../go2work/">go2work</a>
+      <a href="../guard1/">Guard1</a>
+      <a href="../bid-leveling/">Bid leveling</a>
+      <a href="../play/" class="active" aria-current="page">Concept study</a>
+      <a href="../resume/Arushi-Gaur-Resume.pdf">Resume ↓</a>
+      <a href="../#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<div class="case-banner">
+  <span class="clabel k">The concept study</span>
+  <h1 class="cnum">Mohar</h1>
+  <span class="cmeta">मोहर, "the seal" · exam-paper security · India</span>
+  <span class="badge">3 acts · you do the work</span>
+</div>
+
+<div class="sheetdex reveal" aria-label="This sheet in 30 seconds">
+  <span class="sdk">This sheet<br>in 30&nbsp;seconds</span>
+  <a class="sdx" href="#act1"><b>Read the evidence before designing anything.</b><span>plate 01 · act one</span></a>
+  <a class="sdx" href="#act2"><b>Twelve points of budget; every defense priced.</b><span>plate 02 · act two</span></a>
+  <a class="sdx" href="#act3"><b>An incident report that reads "missed" where it missed.</b><span>plate 03 · act three</span></a>
+</div>
+
+<!-- ============================ BRIEF ============================ -->
+<section class="sheet plate sealbrief" id="brief">
+  <svg class="sealmark" aria-hidden="true" viewBox="0 0 400 400">
+    <defs><path id="sealring" d="M 200,200 m -138,0 a 138,138 0 1,1 276,0 a 138,138 0 1,1 -276,0"/></defs>
+    <circle cx="200" cy="200" r="188" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="200" cy="200" r="170" fill="none" stroke="currentColor" stroke-width="1"/>
+    <circle cx="200" cy="200" r="112" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text font-family="IBM Plex Mono, monospace" font-size="17" letter-spacing="6" fill="currentColor">
+      <textPath href="#sealring">SEALED AT SUBMISSION · मोहर · NO EDITS, EVER · मोहर ·</textPath>
+    </text>
+    <text x="200" y="222" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="64" fill="currentColor">मोहर</text>
+  </svg>
+  <div class="inner">
+    <div class="plate-head reveal">
+      <div>
+        <span class="pl">Case brief</span>
+        <h2 class="pt">Somebody is<br><span class="sweep">selling</span> the paper.</h2>
+      </div>
+      <div class="pm">Unbuilt concept<br>Population at stake: 2.3M candidates<br>Purpose: method, not a pitch</div>
+    </div>
+
+    <div class="cols">
+      <div class="prose reveal">
+        <p class="lede">India's entrance-exam leaks wreck real years of real students' lives. NEET 2024 became a national scandal. So I designed <strong>Mohar</strong>: an unbuilt paper-security concept, deliberately on ground where I have nothing to cherry-pick.</p>
+        <p>You are the product manager. Three acts: read the evidence, build the defense under a constraint, then read what your defense actually stopped. Nobody scores you. The system does what you built.</p>
+      </div>
+      <aside class="margin-thread reveal">
+        <span class="k">Note to the reader</span>
+        Mohar has never been built, so it has no users and no metrics, and it claims none. Every fact about real leaks below is public and cited. Everything else is judgment, which is the only thing worth showing here anyway.
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ACT ONE ============================ -->
+<section class="sheet plate" id="act1">
+  <span class="ghost-num" aria-hidden="true">01</span>
+  <div class="inner">
+    <div class="plate-head reveal">
+      <div>
+        <span class="pl">Plate 01 · Act one</span>
+        <h2 class="pt">Read the evidence.</h2>
+      </div>
+      <div class="pm">Four real leaks<br>Mark where each broke</div>
+    </div>
+
+    <div class="cols">
+      <div class="prose reveal">
+        <p class="lede">Before anyone designs anything, the question is where papers actually leak. Not where it feels like they leak. Four documented cases below. <strong>Read each one and mark the stage of the chain it broke at.</strong></p>
+      </div>
+      <aside class="margin-thread reveal">
+        <span class="k">Why start here</span>
+        Threat model before features. Build a defense against the attacker you imagine and you will secure the wrong door beautifully.
+      </aside>
+    </div>
+
+    <div class="dimline"><span>Exhibits A–D</span></div>
+
+    <div class="evidence stagger reveal" id="evidence"></div>
+
+    <div class="tally" id="tally">
+      <h4 class="k" style="letter-spacing:.16em">Your tally · where the chain broke</h4>
+      <div id="tallyrows" style="margin-top:14px"></div>
+      <div class="tally-note" id="tally-note"></div>
+    </div>
+    <span class="fig"><b>fig. 1</b> · the pattern is yours, not mine. It comes out of the four cases you just read.</span>
+  </div>
+</section>
+
+<!-- ============================ ACT TWO ============================ -->
+<section class="sheet plate" id="act2">
+  <span class="ghost-num" aria-hidden="true">02</span>
+  <div class="inner">
+    <div class="plate-head reveal">
+      <div>
+        <span class="pl">Plate 02 · Act two</span>
+        <h2 class="pt">Build the defense.</h2>
+      </div>
+      <div class="pm">Budget: 12 points<br>The sound parts total 14</div>
+    </div>
+
+    <div class="cols">
+      <div class="prose reveal">
+        <p class="lede">Now design it, and you cannot have everything. <strong>Twelve points, and the seven sound components add up to fourteen.</strong> Switch things on and watch the panel: it shows which security properties you actually hold, and which ones you only think you hold.</p>
+      </div>
+      <aside class="margin-thread reveal">
+        <span class="k">The real skill</span>
+        Not knowing every mechanism. Knowing which property each one buys, and refusing to pay for the ones that buy nothing.
+      </aside>
+    </div>
+
+    <div class="dimline"><span>Component selection</span></div>
+
+    <div class="build">
+      <div>
+        <div class="budget" id="budget"><span>Spent</span> <b id="spent">0</b> <span>of 12</span></div>
+        <div class="parts" id="parts"></div>
+      </div>
+      <div class="readout" id="readout">
+        <h4>Properties held</h4>
+        <div class="props" id="props"></div>
+        <div class="warn" id="warn"></div>
+      </div>
+    </div>
+    <span class="fig"><b>fig. 2</b> · properties, not features. A component that buys no property is decoration you paid for.</span>
+  </div>
+</section>
+
+<!-- ============================ ACT THREE ============================ -->
+<section class="sheet plate ink" id="act3">
+  <span class="ghost-num" aria-hidden="true">03</span>
+  <div class="inner">
+    <div class="plate-head reveal">
+      <div>
+        <span class="pl">Plate 03 · Act three</span>
+        <h2 class="pt">Read the incident report.</h2>
+      </div>
+      <div class="pm">Four attackers<br>Against what you built</div>
+    </div>
+
+    <div class="prose reveal">
+      <p class="lede">Exam day. Four people try. This is not a score, it is a consequence: your configuration either stops them, names them, or does not see them at all.</p>
+    </div>
+
+    <div class="report" id="report">
+      <div class="report-head">
+        <span>Incident report · exam cycle 01</span>
+        <span id="report-config">configuration: empty</span>
+      </div>
+      <div id="attacks"></div>
+    </div>
+
+    <div class="mine" id="mine">
+      <h4>What I chose, and what I gave up</h4>
+      <p>Twelve of twelve: distributed authorship with a ten-question cap, a timelock so the key does not exist before exam hour, split keys so no single insider can turn one, published hashes, an identity-bound public open log, and watermarked per-candidate variants.</p>
+      <p><strong>What I cut: AI screening at submission.</strong> Not because question quality does not matter, but because a flawed question is recoverable and a leaked paper is not. The challenge window catches an ambiguous question after the exam, painfully and in public, but it does catch it. Nothing recovers a paper that is already for sale. So screening goes in at v2, and until it does, the fourth line of my own incident report reads <em>missed</em>. I would rather show you that than pretend a budget bought me everything.</p>
+      <p>The blockchain and the AI-assembled paper stayed on the shelf entirely. Neither buys a property I did not already have, and each costs one: a public chain publishes whatever you store on it, and a model's selection cannot be re-run by anyone checking my work.</p>
+      <p><strong>And nothing here prevents the third attacker.</strong> A candidate legitimately holding the paper at exam hour can photograph it, and no design on earth stops that. The watermark and the log make sure that when it surfaces, it arrives with a name attached. Prevention where prevention is possible, attribution where it is not, and never pretending the second is the first.</p>
+      <div class="chips">
+        <span>Distributed authorship</span><span>Timelock</span><span>Split keys</span><span>Hashes</span><span>Open log</span><span>Watermarks</span><span class="cut">Cut: AI screening</span>
+      </div>
+    </div>
+
+    <div class="rule-eng"></div>
+
+    <div class="cols">
+      <div class="prose reveal">
+        <p class="lede" style="max-width:640px">Three acts: evidence before opinions, properties before components, consequences before claims. That is the method, run on ground where I had nothing at stake. The work on the other pages has skin in it.</p>
+        <div class="cta-row" style="margin-top:22px; display:flex; gap:12px; flex-wrap:wrap">
+          <a class="btn" href="../bid-leveling/">The case study →</a>
+          <a class="btn btn--ghost" href="../go2work/">The day job →</a>
+        </div>
+      </div>
+      <aside class="margin-thread reveal">
+        <span class="k">Is Mohar real?</span>
+        Not yet. It stays a thought experiment until it earns evidence the way the case study did: interviews first, prototype second, claims last.
+      </aside>
+    </div>
+  </div>
+</section>
+
+<nav class="sheetnav" aria-label="Neighbouring sheets">
+  <a class="sn" href="../bid-leveling/"><span class="k">← Previous · the case study</span><b>AI bid leveling</b></a>
+  <a class="sn" href="../#contact"><span class="k">End of the set →</span><b>Get in touch</b></a>
+</nav>
+
+</main>
+
+<footer class="colophon">
+  <div class="inner">
+    <p>Mohar is an unbuilt concept. The four leak cases are real and publicly reported. Designed and built by Arushi Gaur, with AI working at her direction. No trackers, no cookies. © 2026 Arushi Gaur.</p>
+  </div>
+</footer>
+
+<script src="../js/main.js?v=20261130d"></script>
+<script src="../js/mohar.js?v=20261130d"></script>
+</body>
+</html>
