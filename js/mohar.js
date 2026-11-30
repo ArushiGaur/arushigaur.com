@@ -1,5 +1,7 @@
 /* Mohar: three acts. Evidence, design under constraint, consequence.
-   No scoring. The report is computed from what the visitor actually built. */
+   Read first: the evidence is shown answered, and act two opens on the
+   author's own twelve-point configuration. Nothing is locked and nothing is
+   scored. The report is computed from whatever configuration is switched on. */
 (function () {
   "use strict";
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -16,7 +18,6 @@
       title: "NEET-UG paper leaked before the exam",
       body: "The national medical entrance paper reached buyers ahead of exam day. Investigators traced it to the handling of sealed papers in storage and transit, not to a hacked server. The exam ran under a cloud, arrests followed, and the retest debate reached the Supreme Court.",
       answer: "Transport",
-      also: ["Printing"],
       note: "Traced to sealed-paper handling in storage and transit. The paper existed, physically, and travelled."
     },
     {
@@ -24,7 +25,6 @@
       title: "SAT forms circulating before test dates",
       body: "Reused test forms surfaced in Asian markets ahead of sitting dates. The College Board delayed or cancelled scores across the region more than once. The exposure came from papers that had already been printed, distributed, and sat elsewhere.",
       answer: "Printing",
-      also: ["Transport"],
       note: "Reused printed forms leaked through distribution. The fix was not a better lock; it was moving to adaptive digital testing so no single paper exists."
     },
     {
@@ -32,7 +32,6 @@
       title: "A-level maths paper photographed and sold",
       body: "Pages of a live A-level maths paper were photographed and offered for sale online before the exam. The exam board investigated a breach in the chain that handles and stores papers at and before centre level.",
       answer: "Centre",
-      also: ["Transport", "Printing"],
       note: "Photographed from the physical distribution chain. Anywhere a printed paper waits, it can be photographed."
     },
     {
@@ -40,45 +39,29 @@
       title: "JEE Main solved remotely from inside a centre",
       body: "After JEE Main moved fully computer-based, the paper stopped leaking in advance. The attack moved instead: investigators found candidates' screens being accessed remotely from inside an exam centre so someone else could answer.",
       answer: "Centre",
-      also: [],
       note: "The only case here where nothing leaked early, because there was no single paper to steal. The attack relocated to the endpoint."
     }
   ];
 
-  var counts = {}, answered = 0;
+  var counts = {};
   STAGES.forEach(function (s) { counts[s] = 0; });
 
+  /* Each exhibit shows where its chain broke: the five stages in order with the
+     reported one marked, then the cause in words. */
   var evWrap = $("#evidence");
-  CASES.forEach(function (c, i) {
+  CASES.forEach(function (c) {
+    counts[c.answer] += 1;
     var card = document.createElement("div");
-    card.className = "ecard reveal";
+    card.className = "ecard answered reveal";
     card.innerHTML =
       '<span class="eref">' + c.ref + "</span>" +
       "<h4>" + c.title + "</h4>" +
       "<p>" + c.body + "</p>" +
-      '<span class="ask">Where did the chain break?</span>' +
-      '<div class="stagepick"></div>' +
-      '<div class="everdict" aria-live="polite"></div>';
-    var pick = card.querySelector(".stagepick");
-    STAGES.forEach(function (st) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.textContent = st;
-      b.setAttribute("aria-pressed", "false");
-      b.addEventListener("click", function () {
-        if (card.classList.contains("answered")) return;
-        b.classList.add("on");
-        b.setAttribute("aria-pressed", "true");
-        card.classList.add("answered");
-        counts[c.answer] += 1;
-        answered += 1;
-        var right = st === c.answer || c.also.indexOf(st) > -1;
-        card.querySelector(".everdict").innerHTML =
-          (right ? "<b>That is where it broke.</b> " : "<b>Reported cause: " + c.answer.toLowerCase() + ".</b> ") + c.note;
-        drawTally();
-      });
-      pick.appendChild(b);
-    });
+      '<span class="ask">Where the chain broke</span>' +
+      '<div class="stagepick" aria-hidden="true">' +
+        STAGES.map(function (st) { return '<span class="st' + (st === c.answer ? " on" : "") + '">' + st + "</span>"; }).join("") +
+      "</div>" +
+      '<div class="everdict"><b>Reported cause: ' + c.answer.toLowerCase() + ".</b> " + c.note + "</div>";
     evWrap.appendChild(card);
   });
 
@@ -99,16 +82,12 @@
       rows[s].querySelector(".tn").textContent = counts[s];
       rows[s].classList.toggle("hot", counts[s] > 0 && s !== "Authors" && s !== "Candidates");
     });
-    if (answered === CASES.length) {
-      tally.classList.add("done");
-      $("#tally-note").innerHTML =
-        "<b>Every one of them broke in the middle of the chain.</b> Not the authors, who each knew only their own questions. Not the candidates, who received the paper last. It broke where a finished paper sat around waiting to be handled: printing, transport, the centre. " +
-        "That is the design consequence, and it is not a lock. It is that <b>no complete paper should exist anywhere, in anyone's hands, until the hour it is needed.</b> Act two is where you try to arrange that.";
-      var a2 = $("#act2");
-      if (a2) a2.classList.remove("act-locked");
-    }
   }
   drawTally();
+  tally.classList.add("done");
+  $("#tally-note").innerHTML =
+    "<b>Every one of them broke in the middle of the chain.</b> Not the authors, who each knew only their own questions. Not the candidates, who received the paper last. It broke where a finished paper sat around waiting to be handled: printing, transport, the centre. " +
+    "That is the design consequence, and it is not a lock. It is that <b>no complete paper should exist anywhere, in anyone's hands, until the hour it is needed.</b> Act two is my attempt to arrange that.";
 
   /* ---------------- ACT 2: build under constraint ---------------- */
   /* Properties a design can hold. A component buys properties; some buy none. */
@@ -157,24 +136,47 @@
   /* The seven sound components total 14. The budget is 12 on purpose:
      even the "right" answer has to give something up. */
   var BUDGET = 12;
+  /* The configuration the page argues for: twelve of twelve. Act two opens on it. */
+  var MINE = ["authors", "timelock", "splitkeys", "hashes", "openlog", "watermark"];
   var on = {};
+  MINE.forEach(function (id) { on[id] = true; });
   var partsWrap = $("#parts"), propsWrap = $("#props");
+  var partEls = {};
+  function isMine() {
+    return PARTS.every(function (p) { return !!on[p.id] === (MINE.indexOf(p.id) > -1); });
+  }
+  function paintParts() {
+    PARTS.forEach(function (p) {
+      partEls[p.id].classList.toggle("on", !!on[p.id]);
+      partEls[p.id].setAttribute("aria-pressed", on[p.id] ? "true" : "false");
+    });
+  }
 
   PARTS.forEach(function (p) {
     var el = document.createElement("button");
     el.type = "button";
     el.className = "part";
-    el.setAttribute("aria-pressed", "false");
     el.innerHTML = '<span class="box"></span><span><span class="pn">' + p.name + '</span><span class="pd">' + p.desc + "</span></span>" +
                    '<span class="pc">' + p.cost + " pt" + (p.cost > 1 ? "s" : "") + "</span>";
     el.addEventListener("click", function () {
       on[p.id] = !on[p.id];
-      el.classList.toggle("on", !!on[p.id]);
-      el.setAttribute("aria-pressed", on[p.id] ? "true" : "false");
+      paintParts();
       recompute();
     });
     partsWrap.appendChild(el);
+    partEls[p.id] = el;
   });
+  paintParts();
+
+  var resetBtn = $("#reset-mine");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+      on = {};
+      MINE.forEach(function (id) { on[id] = true; });
+      paintParts();
+      recompute();
+    });
+  }
 
   var propEls = {};
   PROPS.forEach(function (pr) {
@@ -210,6 +212,7 @@
     var s = spent(), h = held();
     $("#spent").textContent = s;
     $("#budget").classList.toggle("over", s > BUDGET);
+    if (resetBtn) resetBtn.hidden = isMine();
 
     PROPS.forEach(function (pr) {
       var el = propEls[pr.id];
@@ -270,7 +273,8 @@
   var attacksWrap = $("#attacks");
   function buildReport(h, s) {
     var cfg = PARTS.filter(function (p) { return on[p.id]; }).length;
-    $("#report-config").textContent = cfg === 0 ? "configuration: empty" : "configuration: " + cfg + " component" + (cfg > 1 ? "s" : "") + " · " + s + " pts";
+    $("#report-config").textContent = cfg === 0 ? "configuration: empty"
+      : (isMine() ? "my configuration" : "your configuration") + " · " + cfg + " component" + (cfg > 1 ? "s" : "") + " · " + s + " pts";
     attacksWrap.innerHTML = "";
     ATTACKS.forEach(function (a) {
       var r = a.test(h);
@@ -284,34 +288,5 @@
     });
   }
 
-  /* Acts run in order, but a locked act must say so rather than look broken.
-     Every lock carries a visible note and an explicit way past it. */
-  function addLockNote(sec, text, jumpTo) {
-    if (!sec || sec.querySelector(".act-lock-note")) return;
-    var note = document.createElement("div");
-    note.className = "act-lock-note";
-    note.innerHTML = "<span>" + text + "</span>";
-    var btn = document.createElement("button");
-    btn.className = "lockbtn";
-    btn.type = "button";
-    btn.textContent = jumpTo ? "Go to act one" : "Unlock anyway";
-    btn.addEventListener("click", function () {
-      if (jumpTo) {
-        var t = document.querySelector(jumpTo);
-        if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-      sec.classList.remove("act-locked");
-    });
-    note.appendChild(btn);
-    var head = sec.querySelector(".plate-head");
-    if (head && head.parentNode) head.parentNode.insertBefore(note, head.nextSibling);
-    else sec.insertBefore(note, sec.firstChild);
-  }
-
-  var a2 = $("#act2");
-  if (a2) {
-    a2.classList.add("act-locked");
-    addLockNote(a2, "Act one first: mark where each of the four cases broke.", "#act1");
-  }
   recompute();
 })();

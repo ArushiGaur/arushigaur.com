@@ -19,9 +19,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='14' fill='%232438e8'/%3E%3Ctext x='32' y='42' font-family='monospace' font-weight='700' font-size='24' fill='white' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="../assets/fonts/bricolage-normal-200_800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/instrument-normal-400_700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/fonts.css?v=20261130d">
-<link rel="stylesheet" href="../css/style.css?v=20261130d">
-<link rel="stylesheet" href="../css/dossier.css?v=20261130d">
+<link rel="stylesheet" href="../css/fonts.css?v=20261130e">
+<link rel="stylesheet" href="../css/style.css?v=20261130e">
+<link rel="stylesheet" href="../css/dossier.css?v=20261130e">
 </head>
 <body class="dossier">
 <a class="skip" href="#main">Skip to content</a>
@@ -47,7 +47,7 @@
   <span class="clabel k">The concept study</span>
   <h1 class="cnum">Mohar</h1>
   <span class="cmeta">मोहर, "the seal" · exam-paper security · India</span>
-  <span class="badge">3 acts · you do the work</span>
+  <span class="badge">3 acts · one you can change</span>
 </div>
 
 <div class="sheetdex reveal" aria-label="This sheet in 30 seconds">
@@ -81,7 +81,7 @@
     <div class="cols">
       <div class="prose reveal">
         <p class="lede">India's entrance-exam leaks wreck real years of real students' lives. NEET 2024 became a national scandal. So I designed <strong>Mohar</strong>: an unbuilt paper-security concept, deliberately on ground where I have nothing to cherry-pick.</p>
-        <p>You are the product manager. Three acts: read the evidence, build the defense under a constraint, then read what your defense actually stopped. Nobody scores you. The system does what you built.</p>
+        <p>Three acts: the evidence, the defense I built under a constraint, and what that defense actually stopped. Act two is live: switch a component off or add one, and the incident report changes with it. Nobody scores you. The system does what it was built to do.</p>
       </div>
       <aside class="margin-thread reveal">
         <span class="k">Note to the reader</span>
@@ -100,12 +100,12 @@
         <span class="pl">Plate 01 · Act one</span>
         <h2 class="pt">Read the evidence.</h2>
       </div>
-      <div class="pm">Four real leaks<br>Mark where each broke</div>
+      <div class="pm">Four real leaks<br>Where each one broke</div>
     </div>
 
     <div class="cols">
       <div class="prose reveal">
-        <p class="lede">Before anyone designs anything, the question is where papers actually leak. Not where it feels like they leak. Four documented cases below. <strong>Read each one and mark the stage of the chain it broke at.</strong></p>
+        <p class="lede">Before anyone designs anything, the question is where papers actually leak. Not where it feels like they leak. Four documented cases below, <strong>each marked at the stage of the chain where it broke.</strong></p>
       </div>
       <aside class="margin-thread reveal">
         <span class="k">Why start here</span>
@@ -118,11 +118,11 @@
     <div class="evidence stagger reveal" id="evidence"></div>
 
     <div class="tally" id="tally">
-      <h4 class="k" style="letter-spacing:.16em">Your tally · where the chain broke</h4>
+      <h4 class="k" style="letter-spacing:.16em">The tally · where the chain broke</h4>
       <div id="tallyrows" style="margin-top:14px"></div>
       <div class="tally-note" id="tally-note"></div>
     </div>
-    <span class="fig"><b>fig. 1</b> · the pattern is yours, not mine. It comes out of the four cases you just read.</span>
+    <span class="fig"><b>fig. 1</b> · the pattern is not mine. It comes out of the four cases above.</span>
   </div>
 </section>
 
@@ -140,7 +140,7 @@
 
     <div class="cols">
       <div class="prose reveal">
-        <p class="lede">Now design it, and you cannot have everything. <strong>Twelve points, and the seven sound components add up to fourteen.</strong> Switch things on and watch the panel: it shows which security properties you actually hold, and which ones you only think you hold.</p>
+        <p class="lede">Now the design, and it cannot have everything. <strong>Twelve points, and the seven sound components add up to fourteen.</strong> It opens on my twelve. Switch things off and on and watch the panel: it shows which security properties a design actually holds, and which ones it only seems to hold.</p>
       </div>
       <aside class="margin-thread reveal">
         <span class="k">The real skill</span>
@@ -148,11 +148,11 @@
       </aside>
     </div>
 
-    <div class="dimline"><span>Component selection</span></div>
+    <div class="dimline"><span>Component selection · opens on mine</span></div>
 
     <div class="build">
       <div>
-        <div class="budget" id="budget"><span>Spent</span> <b id="spent">0</b> <span>of 12</span></div>
+        <div class="budget" id="budget"><span>Spent</span> <b id="spent">12</b> <span>of 12</span> <button class="lockbtn" id="reset-mine" type="button" hidden>Back to my configuration</button></div>
         <div class="parts" id="parts"></div>
       </div>
       <div class="readout" id="readout">
@@ -174,17 +174,17 @@
         <span class="pl">Plate 03 · Act three</span>
         <h2 class="pt">Read the incident report.</h2>
       </div>
-      <div class="pm">Four attackers<br>Against what you built</div>
+      <div class="pm">Four attackers<br>Against the configuration above</div>
     </div>
 
     <div class="prose reveal">
-      <p class="lede">Exam day. Four people try. This is not a score, it is a consequence: your configuration either stops them, names them, or does not see them at all.</p>
+      <p class="lede">Exam day. Four people try. This is not a score, it is a consequence: the configuration above either stops them, names them, or does not see them at all. It opens on mine; change act two and this report changes with it.</p>
     </div>
 
     <div class="report" id="report">
       <div class="report-head">
         <span>Incident report · exam cycle 01</span>
-        <span id="report-config">configuration: empty</span>
+        <span id="report-config">my configuration</span>
       </div>
       <div id="attacks"></div>
     </div>
@@ -231,7 +231,7 @@
   </div>
 </footer>
 
-<script src="../js/main.js?v=20261130d"></script>
-<script src="../js/mohar.js?v=20261130d"></script>
+<script src="../js/main.js?v=20261130e"></script>
+<script src="../js/mohar.js?v=20261130e"></script>
 </body>
 </html>
