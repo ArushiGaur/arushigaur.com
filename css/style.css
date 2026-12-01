@@ -627,6 +627,8 @@ blockquote.q footer { font-style: normal; font-family: var(--mono); font-size: 1
 footer.colophon { padding: 44px 0 64px; }
 footer.colophon .inner { width: var(--w); margin: 0 auto; }
 footer.colophon p { font-size: 13px; color: var(--faint); line-height: 1.65; max-width: 64ch; }
+footer.colophon a { color: inherit; }
+footer.colophon a:hover { color: var(--ink); }
 
 /* ---------------------------------------------------------------
    Multi-page additions: hub doors, play widgets, static positions
